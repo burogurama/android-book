@@ -2,7 +2,11 @@
 
 Terms are added here when a chapter first explains them.
 
+**aconfig**. The build tool that turns the declaration of a feature launch flag into code. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
 **AIDL** (Android Interface Definition Language). The language used to describe an interface that is called through Binder. It is used for system services and for HALs.
+
+**Android.bp**. A file that describes the modules of one directory for the build system Soong. See [The source tree and the build](map/the-source-tree-and-the-build.md).
 
 **AOSP** (Android Open Source Project). The public source code of Android, and the project that publishes it. See [What Android is](map/what-android-is.md).
 
@@ -22,15 +26,33 @@ Terms are added here when a chapter first explains them.
 
 **Bootloader**. The program that the boot ROM loads. It prepares the hardware, loads the kernel, and starts it.
 
+**Build variant**. One of `user`, `userdebug`, and `eng`. It decides how open a build is for debugging. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
 **CDD** (Compatibility Definition Document). The document that lists what a device must do to be called compatible with Android.
 
 **CTS** (Compatibility Test Suite). The set of automatic tests that checks a device against the CDD.
+
+**Cuttlefish**. A virtual Android device that runs on a Linux computer.
+
+**D8 and R8**. Two compilers that translate Java class files to DEX code. R8 also removes code that is never used.
 
 **Daemon**. A program that runs in the background for the whole time the system is up.
 
 **DEX** (Dalvik Executable). The file format that holds compiled app code. ART runs DEX code.
 
+**dex2oat**. The compiler of ART. It translates DEX code to machine code. It runs on the build machine and on the device.
+
+**Dexpreopt**. Running `dex2oat` during the build. Preinstalled code is then checked, and all of it or parts of it translated to machine code, before the device starts for the first time.
+
 **Domain** (SELinux). The label that SELinux gives to a process. The SELinux policy says what each domain is allowed to do.
+
+**Dynamic linker**. The program that loads shared libraries when a process starts.
+
+**Enforcing and permissive** (SELinux). The two modes of SELinux. In enforcing mode it blocks what the policy does not allow. In permissive mode it only writes a message to the log.
+
+**Feature launch flag**. A switch in the code that turns a feature on or off. Its value comes from the release configuration. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
+**Fingerprint** (build). A line of text that identifies one build. It ends with the build variant and the kind of keys that signed the build.
 
 **GKI** (Generic Kernel Image). The part of the kernel that Google builds and that is the same for all devices with the same kernel version.
 
@@ -40,15 +62,35 @@ Terms are added here when a chapter first explains them.
 
 **HIDL** (HAL Interface Definition Language). The older language for describing HAL interfaces, used from Android 8. It is deprecated, and AIDL replaces it.
 
+**Kati**. A program that reads makefiles and writes a Ninja file.
+
 **Launcher**. The app that draws the home screen and starts other apps when the user taps their icons.
 
+**Manifest**. A word with two meanings. The `repo` manifest is the list of all repositories of the source tree. The app manifest is the description file inside an app.
+
+**Module** (build). One thing that the build can make, such as a program, a library, or an app. It is described in an `Android.bp` file. It is not the same as a kernel module or a Mainline module.
+
 **Native code**. Code compiled to machine code for the processor, written in C, C++, or Rust. It does not run in the virtual machine.
+
+**Ninja file**. A list of build commands, each one with its input files and output files. The programs Ninja and Siso can run it.
 
 **Non-SDK interface**. A class or method inside the framework that is not part of the public Android API. Normal apps are blocked from using it.
 
 **OEM** (Original Equipment Manufacturer). The company that makes and sells the device, for example Samsung or Xiaomi.
 
+**OTA package** (over the air). The file that a device downloads to update its system.
+
 **Partition**. A fixed region of the storage that holds one file system or one image.
+
+**Platform key**. The key that signs the package `android` and the core parts of the system. Apps signed with it can get rights that other apps cannot get. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
+**QPR** (Quarterly Platform Release). An update of the system between two main Android versions.
+
+**Release configuration**. The set of values for all flags of one build. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
+**Release keys**. The secret keys of a device maker. They replace the test keys before a device is sold.
+
+**repo**. Google's tool that puts many Git repositories together into one source tree.
 
 **seccomp**. A kernel feature that limits which system calls a process may use.
 
@@ -56,19 +98,35 @@ Terms are added here when a chapter first explains them.
 
 **servicemanager**. The daemon that keeps the directory of Binder services. A process asks it for a service by name.
 
+**Siso**. The program that runs the build commands. It replaced Ninja as the default in Android 17.
+
 **SoC** (System on a Chip). The main chip of a phone. It holds the processor cores, the graphics processor, the modem, and more in one package.
+
+**Soong**. Android's build system. It reads the `Android.bp` files and writes a Ninja file. See [The source tree and the build](map/the-source-tree-and-the-build.md).
+
+**Source tree**. The directory that contains the source code of Android, made from many Git repositories.
 
 **SurfaceFlinger**. The system service that combines the images drawn by all apps into the final image on the screen.
 
 **System API**. Framework methods marked `@SystemApi`. Only preinstalled privileged apps can use them.
 
+**System property**. A named value that processes can read. Properties whose names start with `ro.` cannot be changed after they are set.
+
 **system_server**. The process that hosts most of Android's system services.
 
 **System UI**. The privileged app that draws the status bar, the notification shade, and the lock screen.
 
+**Target files**. A `.zip` file with the content of all partitions of a build. It is used to sign the build and to make images and OTA packages.
+
 **TEE** (Trusted Execution Environment). A small operating system that runs in the secure world of the processor, beside Android. It keeps keys and other secrets.
 
+**Test keys**. The keys that are part of AOSP. The build signs with them by default. The private keys are public, so a sold device must not use them.
+
+**Trunk stable**. Google's way of developing all versions of Android on one branch, with unfinished features switched off by flags.
+
 **Trust boundary**. A place where data or a request goes from a less trusted side to a more trusted side, so a check must happen there.
+
+**Trusty**. A secure operating system from Google that can run as the TEE.
 
 **TrustZone**. The ARM processor feature that provides two separate states, the normal world and the secure world.
 
