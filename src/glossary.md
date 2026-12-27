@@ -12,7 +12,7 @@ Terms are added here when a chapter first explains them.
 
 **APEX**. A package format for a system component. It holds a small file system image, which is mounted under `/apex` at boot. It lets one component be updated alone.
 
-**API level**. A whole number that names one version of the interface Android gives to apps. It goes up by one with each release that changes that interface. See [What Android is](map/what-android-is.md).
+**API level**. A whole number that names one version of the interface Android gives to apps. It goes up by one with each major release. A minor release in between adds a second number, for example 36.1. See [What Android is](map/what-android-is.md).
 
 **ART** (Android Runtime). The virtual machine that runs app code on Android. It replaced the older Dalvik virtual machine in Android 5.0.
 

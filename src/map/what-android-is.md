@@ -150,8 +150,10 @@ Later parts of this book explain both in detail. They are named here because the
 Each Android release has three names.
 
 - The **version number**, for example Android 17. This is the public name.
-- The **API level**, for example 37. This is a whole number. It names the version of the interface that Android gives to apps. It goes up by one with each release that changes that interface. Apps and the system use the API level, not the version number, in all checks.
+- The **API level**, for example 37. This is a whole number. It names the version of the interface that Android gives to apps. It goes up by one with each major release. Apps and the system use the API level, not the version number, in all checks.
 - The **code name**. Older releases had public dessert names. Newer releases still have internal ones. The first letter also appears in build identifiers and in source code.
+
+Since the end of 2025 there are also **minor releases** between two major ones. A minor release can add new parts to the interface, but the API level stays the same. Only a second number goes up. For example, Android 16 QPR2, an update of Android 16, has the number 36.1. An app can read both numbers while it runs, from `Build.VERSION.SDK_INT_FULL`. In its manifest an app can only use the whole number.
 
 An app states two API levels in its manifest. The **minimum SDK version** is the oldest API level the app can run on. The **target SDK version** is the API level the app was written and tested for. The target SDK version matters a lot for internals. When a new Android version makes a rule stricter, it often applies the new rule only to apps whose target SDK version is new enough. Old apps keep the old behaviour. So the same system treats two apps differently, based on a number in their manifest. You will see checks of the target SDK version all over the framework source.
 
@@ -211,6 +213,8 @@ This chapter has no mechanism to attack yet. But it already gives the base of An
 - Platform architecture, from the app developer side: <https://developer.android.com/guide/platform>
 - Release lifecycle and branches: <https://source.android.com/docs/setup/contribute/release-lifecycle>
 - Code names, tags, and build numbers: <https://source.android.com/docs/setup/reference/build-numbers>
+- API levels in the manifest: <https://developer.android.com/guide/topics/manifest/uses-sdk-element>
+- Major and minor releases: <https://developer.android.com/reference/android/os/Build.VERSION>
 - Compatibility Definition Document: <https://source.android.com/docs/compatibility/cdd>
 - Compatibility Test Suite: <https://source.android.com/docs/compatibility/cts>
 - Application sandbox: <https://source.android.com/docs/security/app-sandbox>
