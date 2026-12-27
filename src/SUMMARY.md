@@ -10,7 +10,7 @@
 
 # Part II: Hardware and boot
 
-- [The hardware under Android]()
+- [The hardware under Android](boot/the-hardware-under-android.md)
 - [Boot ROM and the bootloader chain]()
 - [Partitions and images]()
 - [Verified Boot]()
